@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}New ticket — IT Service Desk{% endblock %}
+{% block content %}
+<h1>Create ticket</h1>
+<p class="lead">The requester must exist in Active Directory and be enabled.</p>
+
+<form method="post" class="form-card">
+  <label>Title<input name="title" required placeholder="VPN cannot connect after password reset"></label>
+  <label>Description<textarea name="description" rows="5" required placeholder="Steps to reproduce, error messages, affected apps"></textarea></label>
+  <div class="row">
+    <label>Category
+      <select name="category" required>
+        <option>Account / AD</option>
+        <option>Server / Infrastructure</option>
+        <option>Network / VPN</option>
+        <option>Software install</option>
+        <option>Hardware</option>
+        <option>Security incident</option>
+      </select>
+    </label>
+    <label>Priority
+      <select name="priority" required>
+        <option>Low</option>
+        <option selected>Medium</option>
+        <option>High</option>
+        <option>Critical</option>
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <label>Requester (AD account)
+      <select name="requester_sam" required>
+        {% for u in users %}
+        <option value="{{ u.sam_account }}">{{ u.display_name }} ({{ u.sam_account }}) — {{ u.department }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Related server (optional)<input name="server_name" placeholder="SRV-FILE-01"></label>
+  </div>
+  <button type="submit" class="btn primary">Submit ticket</button>
+</form>
+{% endblock %}

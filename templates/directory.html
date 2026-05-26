@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}AD Directory — IT Service Desk{% endblock %}
+{% block content %}
+<h1>Active Directory users</h1>
+<p class="lead">Mock directory for local testing. Set <code>AD_MODE=ldap</code> in <code>.env</code> to query a real domain controller.</p>
+
+<table class="ticket-table">
+  <thead>
+    <tr>
+      <th>sAMAccountName</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Title</th>
+      <th>Groups</th>
+      <th>Enabled</th>
+      <th>Last logon</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td><code>{{ u.sam_account }}</code></td>
+      <td>{{ u.display_name }}</td>
+      <td>{{ u.department }}</td>
+      <td>{{ u.title }}</td>
+      <td>{{ u.groups | join(', ') }}</td>
+      <td>{% if u.enabled %}Yes{% else %}<span class="disabled">No</span>{% endif %}</td>
+      <td>{{ u.last_logon or '—' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

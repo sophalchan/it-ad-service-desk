@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Tickets — IT Service Desk{% endblock %}
+{% block content %}
+<h1>Service desk dashboard</h1>
+<p class="lead">Tickets linked to Active Directory requesters. Use mock AD locally or point to a real domain with LDAP.</p>
+
+<div class="stats">
+  <div class="stat"><span>{{ stats.total }}</span><label>Total</label></div>
+  <div class="stat open"><span>{{ stats.open }}</span><label>Open</label></div>
+  <div class="stat progress"><span>{{ stats.in_progress }}</span><label>In progress</label></div>
+  <div class="stat resolved"><span>{{ stats.resolved }}</span><label>Resolved</label></div>
+</div>
+
+<div class="toolbar">
+  <a class="btn primary" href="{{ url_for('new_ticket') }}">+ New ticket</a>
+  <div class="filters">
+    <a href="{{ url_for('index') }}" class="{% if not status_filter %}active{% endif %}">All</a>
+    <a href="{{ url_for('index', status='Open') }}" class="{% if status_filter == 'Open' %}active{% endif %}">Open</a>
+    <a href="{{ url_for('index', status='In Progress') }}" class="{% if status_filter == 'In Progress' %}active{% endif %}">In progress</a>
+    <a href="{{ url_for('index', status='Resolved') }}" class="{% if status_filter == 'Resolved' %}active{% endif %}">Resolved</a>
+  </div>
+</div>
+
+<table class="ticket-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Priority</th>
+      <th>Requester</th>
+      <th>Status</th>
+      <th>Server</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in tickets %}
+    <tr>
+      <td><a href="{{ url_for('ticket_detail', ticket_id=t.id) }}">#{{ t.id }}</a></td>
+      <td>{{ t.title }}</td>
+      <td><span class="pill">{{ t.category }}</span></td>
+      <td><span class="priority {{ t.priority|lower }}">{{ t.priority }}</span></td>
+      <td>{{ t.requester.name if t.requester else t.requester_sam }}</td>
+      <td><span class="status {{ t.status|lower|replace(' ', '-') }}">{{ t.status }}</span></td>
+      <td>{{ t.server_name or '—' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No tickets yet. <a href="{{ url_for('new_ticket') }}">Create one</a>.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

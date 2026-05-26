@@ -1,0 +1,42 @@
+[
+  {
+    "sam_account": "schan",
+    "display_name": "Sophal Chan",
+    "email": "sophalchan@company.local",
+    "department": "IT Engineering",
+    "title": "Senior IT Engineer",
+    "groups": ["Domain Users", "IT-Engineering", "VPN-Users"],
+    "enabled": true,
+    "last_logon": "2026-05-25T08:30:00Z"
+  },
+  {
+    "sam_account": "jsmith",
+    "display_name": "Jane Smith",
+    "email": "jsmith@company.local",
+    "department": "Finance",
+    "title": "Financial Analyst",
+    "groups": ["Domain Users", "Finance-Staff"],
+    "enabled": true,
+    "last_logon": "2026-05-24T14:10:00Z"
+  },
+  {
+    "sam_account": "rpatel",
+    "display_name": "Raj Patel",
+    "email": "rpatel@company.local",
+    "department": "Manufacturing",
+    "title": "Production Supervisor",
+    "groups": ["Domain Users", "Shop-Floor-Apps"],
+    "enabled": true,
+    "last_logon": "2026-05-25T06:00:00Z"
+  },
+  {
+    "sam_account": "alee",
+    "display_name": "Alex Lee",
+    "email": "alee@company.local",
+    "department": "HR",
+    "title": "HR Coordinator",
+    "groups": ["Domain Users", "HR-Portal"],
+    "enabled": false,
+    "last_logon": "2026-04-01T09:00:00Z"
+  }
+]

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }} — IT Service Desk{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">← Back to tickets</a></p>
+<h1>#{{ ticket.id }} — {{ ticket.title }}</h1>
+
+<div class="detail-grid">
+  <section class="card">
+    <h2>Details</h2>
+    <p>{{ ticket.description }}</p>
+    <ul class="meta">
+      <li><strong>Category:</strong> {{ ticket.category }}</li>
+      <li><strong>Priority:</strong> <span class="priority {{ ticket.priority|lower }}">{{ ticket.priority }}</span></li>
+      <li><strong>Status:</strong> <span class="status {{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span></li>
+      <li><strong>Server:</strong> {{ ticket.server_name or '—' }}</li>
+      <li><strong>Created:</strong> {{ ticket.created_at }}</li>
+      <li><strong>Updated:</strong> {{ ticket.updated_at }}</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Active Directory</h2>
+    {% if ticket.requester %}
+    <p><strong>Requester:</strong> {{ ticket.requester.name }}<br>
+      <small>{{ ticket.requester.email }} · {{ ticket.requester.department }}</small></p>
+    {% endif %}
+    {% if ticket.assignee %}
+    <p><strong>Assignee:</strong> {{ ticket.assignee.name }} ({{ ticket.assignee.sam }})</p>
+    {% else %}
+    <p><em>Unassigned</em></p>
+    {% endif %}
+  </section>
+</div>
+
+<div class="actions row">
+  <form method="post" action="{{ url_for('update_status', ticket_id=ticket.id) }}" class="inline-form card">
+    <h3>Update status</h3>
+    <select name="status">
+      <option {% if ticket.status == 'Open' %}selected{% endif %}>Open</option>
+      <option {% if ticket.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+      <option {% if ticket.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+      <option {% if ticket.status == 'Closed' %}selected{% endif %}>Closed</option>
+    </select>
+    <button type="submit" class="btn">Save status</button>
+  </form>
+  <form method="post" action="{{ url_for('assign_ticket', ticket_id=ticket.id) }}" class="inline-form card">
+    <h3>Assign to IT</h3>
+    <select name="assignee_sam">
+      {% for u in it_staff %}
+      <option value="{{ u.sam_account }}">{{ u.display_name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn primary">Assign</button>
+  </form>
+</div>
+{% endblock %}

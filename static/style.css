@@ -1,0 +1,149 @@
+:root {
+  --bg: #0f1419;
+  --card: #1a2332;
+  --text: #e8eef4;
+  --muted: #8b9cb3;
+  --accent: #3b82f6;
+  --accent2: #10b981;
+  --border: #2d3a4f;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; gap: 0.75rem; align-items: center; }
+.brand small { display: block; color: var(--muted); }
+.logo {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+}
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 1.25rem;
+}
+nav a:hover { color: var(--text); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+.lead { color: var(--muted); margin-bottom: 1.5rem; }
+h1 { margin-top: 0; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+.stat span { font-size: 2rem; font-weight: 700; display: block; }
+.stat label { color: var(--muted); font-size: 0.85rem; }
+.stat.open span { color: #f59e0b; }
+.stat.progress span { color: var(--accent); }
+.stat.resolved span { color: var(--accent2); }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
+.filters a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-right: 0.75rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+}
+.filters a.active, .filters a:hover { background: var(--card); color: var(--text); }
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ticket-table th, .ticket-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.ticket-table th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.ticket-table a { color: var(--accent); }
+
+.pill {
+  background: #243044;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+.priority.high, .priority.critical { color: #ef4444; }
+.priority.medium { color: #f59e0b; }
+.priority.low { color: var(--muted); }
+.status.open { color: #f59e0b; }
+.status.in-progress { color: var(--accent); }
+.status.resolved, .status.closed { color: var(--accent2); }
+.disabled { color: #ef4444; }
+
+.form-card, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+label { display: block; margin-bottom: 1rem; }
+input, textarea, select {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 700px) { .row, .stats { grid-template-columns: 1fr; } }
+
+.detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+@media (max-width: 800px) { .detail-grid { grid-template-columns: 1fr; } }
+.meta { list-style: none; padding: 0; }
+.meta li { margin-bottom: 0.35rem; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.inline-form h3 { margin-top: 0; }
+
+.flash { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.flash-success { background: #064e3b; color: #6ee7b7; }
+.flash-error { background: #7f1d1d; color: #fca5a5; }
+code { background: #243044; padding: 0.15rem 0.35rem; border-radius: 4px; }
